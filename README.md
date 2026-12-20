@@ -4,6 +4,7 @@ An agentic RAG assistant that answers questions about internal supply chain, pro
 
 - **LangGraph** drives the agent: it routes the question, retrieves, grades the results, rewrites the query when retrieval misses and checks the final answer for hallucinations.
 - **Chroma** stores the document chunks. Embeddings run locally with fastembed, so the only API key you need is for the LLM.
+- **Streamlit** provides a small chat UI that shows each answer with its sources and the steps the agent took.
 - **MCP** exposes the agent as a server that Claude Desktop, Cursor, VS Code or any other MCP client can call. A second demo shows the client side: a separate LangGraph agent loads these tools over MCP.
 
 The documents in `data/docs/` are fictional examples. Put your own PDF, Markdown or text files in the same folder.
@@ -57,11 +58,13 @@ rag-agent/
 │   ├── graph.py               # LangGraph agent
 │   ├── ingest.py              # CLI: index documents
 │   ├── cli.py                 # CLI: chat in the terminal
+│   ├── app.py                 # Streamlit chat UI
 │   ├── mcp_server.py          # MCP server (stdio / streamable HTTP)
 │   └── mcp_client_demo.py     # MCP client + ReAct agent
 ├── tests/test_agent.py        # runs without API keys (fake LLM + fake embeddings)
 ├── setup_and_test.bat         # Windows: create venv, install, run tests
-└── run_chat.bat               # Windows: index documents and start the chat
+├── run_chat.bat               # Windows: index documents and start the terminal chat
+└── run_ui.bat                 # Windows: start the web UI
 ```
 
 ## Setup
@@ -99,6 +102,15 @@ Each answer is followed by its sources and the path the agent took through the g
 Sources: procurement_procedure.md
 Steps:   route:vectorstore -> retrieve:5 -> grade:2/5 -> generate -> check:ok
 ```
+
+### Web UI
+
+```bash
+streamlit run src/rag_agent/app.py --server.headless true   # Windows: double-click run_ui.bat
+```
+
+Opens at http://localhost:8501. The sidebar lists the indexed sources, re-indexes `data/docs` and lets you upload
+your own PDF / Markdown / text files. Each answer shows its sources, and the full agent trace is one click away.
 
 ### Using it from Claude Desktop
 

@@ -19,6 +19,7 @@ dependencies = [
   "fastembed>=0.5",
   "pypdf>=4",
   "python-dotenv>=1",
+  "streamlit>=1.40",
 ]
 
 [project.optional-dependencies]

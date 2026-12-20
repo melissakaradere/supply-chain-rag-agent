@@ -1,0 +1,43 @@
+[project]
+name = "rag-agent"
+version = "0.1.0"
+description = "Agentic RAG assistant for supply chain documents built with LangGraph, Chroma and MCP"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Melissa Karadere" }]
+dependencies = [
+  "langgraph>=0.4",
+  "langchain-core>=0.3",
+  "langchain-text-splitters>=0.3",
+  "langchain-chroma>=0.2",
+  "chromadb>=0.6",
+  "langchain-anthropic>=0.3",
+  "langchain-openai>=0.3",
+  "langchain-mcp-adapters>=0.1",
+  "mcp[cli]>=1.9,<2",
+  "fastembed>=0.5",
+  "pypdf>=4",
+  "python-dotenv>=1",
+]
+
+[project.optional-dependencies]
+ollama = ["langchain-ollama>=0.3"]
+huggingface = ["langchain-huggingface>=0.1", "sentence-transformers>=3"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+rag-ingest = "rag_agent.ingest:main"
+rag-chat = "rag_agent.cli:main"
+rag-mcp = "rag_agent.mcp_server:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
